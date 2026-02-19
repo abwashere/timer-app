@@ -1,0 +1,77 @@
+import Foundation
+import Combine
+
+class TimerManager: ObservableObject {
+    @Published var state: TimerState = .idle
+    @Published var remainingTime: TimeInterval = 0
+
+    private var endDate: Date?
+    private var pausedTime: TimeInterval?
+    private var timer: AnyCancellable?
+
+    // Start a new timer with the specified duration
+    func start(duration: TimeInterval) {
+        endDate = Date().addingTimeInterval(duration)
+        state = .running
+        pausedTime = nil
+
+        // Use Timer.publish() at 0.1 second intervals for smooth UI updates
+        timer = Timer.publish(every: 0.1, on: .main, in: .common)
+            .autoconnect()
+            .sink { [weak self] _ in
+                self?.updateRemainingTime()
+            }
+    }
+
+    // Pause the current timer
+    func pause() {
+        guard state == .running, let endDate = endDate else { return }
+
+        pausedTime = endDate.timeIntervalSinceNow
+        timer?.cancel()
+        timer = nil
+        state = .paused
+    }
+
+    // Resume a paused timer
+    func resume() {
+        guard state == .paused, let pausedTime = pausedTime else { return }
+
+        endDate = Date().addingTimeInterval(pausedTime)
+        state = .running
+
+        timer = Timer.publish(every: 0.1, on: .main, in: .common)
+            .autoconnect()
+            .sink { [weak self] _ in
+                self?.updateRemainingTime()
+            }
+    }
+
+    // Stop the timer and reset to idle state
+    func stop() {
+        timer?.cancel()
+        timer = nil
+        endDate = nil
+        pausedTime = nil
+        state = .idle
+        remainingTime = 0
+    }
+
+    // Update the remaining time using date-based calculation
+    private func updateRemainingTime() {
+        guard let endDate = endDate else {
+            remainingTime = 0
+            return
+        }
+
+        // CRITICAL: Use date-based calculation to prevent drift
+        remainingTime = max(0, endDate.timeIntervalSinceNow)
+
+        // Handle completion
+        if remainingTime == 0 {
+            timer?.cancel()
+            timer = nil
+            state = .idle
+        }
+    }
+}
