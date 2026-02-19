@@ -63,25 +63,25 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| TIMER-01 | — | Pending |
-| TIMER-02 | — | Pending |
-| TIMER-03 | — | Pending |
-| TIMER-04 | — | Pending |
-| TIMER-05 | — | Pending |
-| TIMER-06 | — | Pending |
-| BG-01 | — | Pending |
-| BG-02 | — | Pending |
-| AUDIO-01 | — | Pending |
-| SCREEN-01 | — | Pending |
-| UI-01 | — | Pending |
-| UI-02 | — | Pending |
-| UI-03 | — | Pending |
+| TIMER-01 | Phase 1 | Pending |
+| TIMER-02 | Phase 1 | Pending |
+| TIMER-03 | Phase 1 | Pending |
+| TIMER-04 | Phase 1 | Pending |
+| TIMER-05 | Phase 1 | Pending |
+| TIMER-06 | Phase 1 | Pending |
+| BG-01 | Phase 2 | Pending |
+| BG-02 | Phase 2 | Pending |
+| AUDIO-01 | Phase 3 | Pending |
+| SCREEN-01 | Phase 1 | Pending |
+| UI-01 | Phase 1 | Pending |
+| UI-02 | Phase 3 | Pending |
+| UI-03 | Phase 3 | Pending |
 
 **Coverage:**
 - v1 requirements: 13 total
-- Mapped to phases: 0
-- Unmapped: 13 ⚠️
+- Mapped to phases: 13
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-19*
-*Last updated: 2026-02-19 after initial definition*
+*Last updated: 2026-02-19 after roadmap creation*
