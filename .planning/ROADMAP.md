@@ -31,10 +31,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   6. User can enter custom time using time picker for any duration
   7. Screen stays awake during active countdown and does not auto-lock
   8. App displays dark minimal aesthetic with clean layout
-**Plans**: TBD
+**Plans**: 3 plans in 2 waves
 
 Plans:
-- [ ] TBD (determined during plan-phase)
+- [ ] 01-01-PLAN.md — Project setup and core timer logic with date-based countdown
+- [ ] 01-02-PLAN.md — Timer display and control UI with screen wake lock
+- [ ] 01-03-PLAN.md — Time input UI with presets and custom picker
 
 ### Phase 2: Background Execution
 **Goal**: Timer completes and fires alarm notification even when app is backgrounded or force-quit
@@ -73,6 +75,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Core Timer & UI | 0/TBD | Not started | - |
+| 1. Core Timer & UI | 0/3 | Ready to execute | - |
 | 2. Background Execution | 0/TBD | Not started | - |
 | 3. Audio & Visual Polish | 0/TBD | Not started | - |
