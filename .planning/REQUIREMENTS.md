@@ -10,9 +10,9 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Timer Core
 
 - [ ] **TIMER-01**: User sees countdown display with large readable digits showing remaining time
-- [ ] **TIMER-02**: User can start the timer to begin countdown
-- [ ] **TIMER-03**: User can pause the timer to freeze countdown
-- [ ] **TIMER-04**: User can stop the timer to reset countdown
+- [x] **TIMER-02**: User can start the timer to begin countdown
+- [x] **TIMER-03**: User can pause the timer to freeze countdown
+- [x] **TIMER-04**: User can stop the timer to reset countdown
 - [ ] **TIMER-05**: User can tap preset buttons (1, 5, 10, 30, 60 min) to quickly set duration
 - [ ] **TIMER-06**: User can enter custom time via picker for any duration
 
@@ -64,9 +64,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | TIMER-01 | Phase 1 | Pending |
-| TIMER-02 | Phase 1 | Pending |
-| TIMER-03 | Phase 1 | Pending |
-| TIMER-04 | Phase 1 | Pending |
+| TIMER-02 | Phase 1 | Complete |
+| TIMER-03 | Phase 1 | Complete |
+| TIMER-04 | Phase 1 | Complete |
 | TIMER-05 | Phase 1 | Pending |
 | TIMER-06 | Phase 1 | Pending |
 | BG-01 | Phase 2 | Pending |
