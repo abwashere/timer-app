@@ -7,10 +7,9 @@ struct TimeInputView: View {
     // Preset durations in seconds
     private let presets: [(label: String, duration: TimeInterval)] = [
         ("1m", 60),
+        ("2m", 120),
         ("5m", 300),
-        ("10m", 600),
-        ("30m", 1800),
-        ("60m", 3600)
+        ("10m", 600)
     ]
 
     var body: some View {
@@ -61,26 +60,34 @@ struct TimeInputView: View {
                 }
 
                 if isPickerExpanded {
-                    // Use DatePicker in countdown timer mode
-                    // DatePicker expects a Date, but in countDownTimer mode it represents a duration
-                    // We need to convert our TimeInterval to/from Date
-                    DatePicker(
-                        "Duration",
-                        selection: Binding(
-                            get: {
-                                // Convert duration (seconds) to Date for picker
-                                Date(timeIntervalSinceReferenceDate: duration)
-                            },
-                            set: { newDate in
-                                // Extract duration from the Date
-                                duration = newDate.timeIntervalSinceReferenceDate
-                            }
-                        ),
-                        displayedComponents: [.hourAndMinute]
-                    )
-                    .datePickerStyle(.wheel)
-                    .labelsHidden()
-                    .colorScheme(.dark)
+                    VStack(spacing: 8) {
+                        // Labels for picker columns
+                        HStack(spacing: 60) {
+                            Text("hours")
+                                .font(.system(size: 14, weight: .medium))
+                                .foregroundColor(.gray)
+                            Text("min")
+                                .font(.system(size: 14, weight: .medium))
+                                .foregroundColor(.gray)
+                        }
+
+                        // Use DatePicker in countdown timer mode
+                        DatePicker(
+                            "Duration",
+                            selection: Binding(
+                                get: {
+                                    Date(timeIntervalSinceReferenceDate: duration)
+                                },
+                                set: { newDate in
+                                    duration = newDate.timeIntervalSinceReferenceDate
+                                }
+                            ),
+                            displayedComponents: [.hourAndMinute]
+                        )
+                        .datePickerStyle(.wheel)
+                        .labelsHidden()
+                        .colorScheme(.dark)
+                    }
                     .padding(.horizontal, 24)
                 }
             }
@@ -109,9 +116,9 @@ struct TimeInputView: View {
     .background(Color.black)
 }
 
-#Preview("30 Min Selected") {
+#Preview("10 Min Selected") {
     TimeInputView(
-        duration: .constant(1800),
+        duration: .constant(600),
         isPickerExpanded: .constant(false)
     )
     .preferredColorScheme(.dark)
