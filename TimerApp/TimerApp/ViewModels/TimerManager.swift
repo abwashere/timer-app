@@ -1,16 +1,25 @@
 import Foundation
 import Combine
+import SwiftUI
 
 class TimerManager: ObservableObject {
     @Published var state: TimerState = .idle
     @Published var remainingTime: TimeInterval = 0
+    @AppStorage("selectedAlarmSound") var selectedSoundRawValue: String = AlarmSound.chime.rawValue
 
     private var endDate: Date?
     private var pausedTime: TimeInterval?
     private var timer: AnyCancellable?
+    private(set) var totalDuration: TimeInterval = 0
+
+    var selectedSound: AlarmSound {
+        get { AlarmSound(rawValue: selectedSoundRawValue) ?? .chime }
+        set { selectedSoundRawValue = newValue.rawValue }
+    }
 
     // Start a new timer with the specified duration
     func start(duration: TimeInterval) {
+        totalDuration = duration
         endDate = Date().addingTimeInterval(duration)
         state = .running
         pausedTime = nil
@@ -25,7 +34,7 @@ class TimerManager: ObservableObject {
         // Schedule notification for timer completion
         Task {
             await NotificationService.shared.requestAuthorization()
-            NotificationService.shared.scheduleTimerNotification(fireIn: duration)
+            NotificationService.shared.scheduleTimerNotification(fireIn: duration, sound: selectedSound)
         }
     }
 
@@ -47,7 +56,7 @@ class TimerManager: ObservableObject {
         guard state == .paused, let pausedTime = pausedTime else { return }
 
         // Reschedule notification with remaining time (before clearing pausedTime)
-        NotificationService.shared.scheduleTimerNotification(fireIn: pausedTime)
+        NotificationService.shared.scheduleTimerNotification(fireIn: pausedTime, sound: selectedSound)
 
         endDate = Date().addingTimeInterval(pausedTime)
         state = .running
@@ -68,6 +77,7 @@ class TimerManager: ObservableObject {
         timer = nil
         endDate = nil
         pausedTime = nil
+        totalDuration = 0
         state = .idle
         remainingTime = 0
     }
