@@ -14,6 +14,7 @@
 		AA11BB22CC33DD44EE55FF66 /* TimerDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF66EE55DD44CC33BB22AA11 /* TimerDisplayView.swift */; };
 		BB22CC33DD44EE55FF66AA77 /* ControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA77FF66EE55DD44CC33BB22 /* ControlsView.swift */; };
 		EC324714295D4687594FD909 /* TimeInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D7D1EFAB1075869045B63C /* TimeInputView.swift */; };
+		11AA22BB33CC44DD55EE66FF /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22BB33CC44DD55EE66FF77AA /* NotificationService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,6 +26,7 @@
 		FF66EE55DD44CC33BB22AA11 /* TimerDisplayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerDisplayView.swift; sourceTree = "<group>"; };
 		AA77FF66EE55DD44CC33BB22 /* ControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlsView.swift; sourceTree = "<group>"; };
 		F3D7D1EFAB1075869045B63C /* TimeInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeInputView.swift; sourceTree = "<group>"; };
+		22BB33CC44DD55EE66FF77AA /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -62,6 +64,7 @@
 				988AF860C8C846F699BB2C25 /* Models */,
 				78E9CE54436A436A9537373A /* ViewModels */,
 				A7943A0DFC664ED6BE07AEF5 /* Views */,
+				33CC44DD55EE66FF77AA88BB /* Services */,
 			);
 			path = TimerApp;
 			sourceTree = "<group>";
@@ -90,6 +93,14 @@
 				F3D7D1EFAB1075869045B63C /* TimeInputView.swift */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		33CC44DD55EE66FF77AA88BB /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				22BB33CC44DD55EE66FF77AA /* NotificationService.swift */,
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -167,6 +178,7 @@
 				AA11BB22CC33DD44EE55FF66 /* TimerDisplayView.swift in Sources */,
 				BB22CC33DD44EE55FF66AA77 /* ControlsView.swift in Sources */,
 				EC324714295D4687594FD909 /* TimeInputView.swift in Sources */,
+				11AA22BB33CC44DD55EE66FF /* NotificationService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

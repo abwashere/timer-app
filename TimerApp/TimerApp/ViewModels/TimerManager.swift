@@ -21,6 +21,12 @@ class TimerManager: ObservableObject {
             .sink { [weak self] _ in
                 self?.updateRemainingTime()
             }
+
+        // Schedule notification for timer completion
+        Task {
+            await NotificationService.shared.requestAuthorization()
+            NotificationService.shared.scheduleTimerNotification(fireIn: duration)
+        }
     }
 
     // Pause the current timer
@@ -31,11 +37,17 @@ class TimerManager: ObservableObject {
         timer?.cancel()
         timer = nil
         state = .paused
+
+        // Cancel notification when pausing
+        NotificationService.shared.cancelTimerNotification()
     }
 
     // Resume a paused timer
     func resume() {
         guard state == .paused, let pausedTime = pausedTime else { return }
+
+        // Reschedule notification with remaining time (before clearing pausedTime)
+        NotificationService.shared.scheduleTimerNotification(fireIn: pausedTime)
 
         endDate = Date().addingTimeInterval(pausedTime)
         state = .running
@@ -49,6 +61,9 @@ class TimerManager: ObservableObject {
 
     // Stop the timer and reset to idle state
     func stop() {
+        // Cancel notification when stopping
+        NotificationService.shared.cancelTimerNotification()
+
         timer?.cancel()
         timer = nil
         endDate = nil
