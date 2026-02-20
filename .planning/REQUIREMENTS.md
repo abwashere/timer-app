@@ -18,8 +18,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Background & Notifications
 
-- [ ] **BG-01**: Timer continues counting when app is backgrounded or screen is off
-- [ ] **BG-02**: User hears alarm notification when timer completes, even if app is closed
+- [x] **BG-01**: Timer continues counting when app is backgrounded or screen is off
+- [x] **BG-02**: User hears alarm notification when timer completes, even if app is closed
 
 ### Audio & Screen
 
@@ -69,8 +69,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TIMER-04 | Phase 1 | Complete |
 | TIMER-05 | Phase 1 | Pending |
 | TIMER-06 | Phase 1 | Pending |
-| BG-01 | Phase 2 | Pending |
-| BG-02 | Phase 2 | Pending |
+| BG-01 | Phase 2 | Complete |
+| BG-02 | Phase 2 | Complete |
 | AUDIO-01 | Phase 3 | Pending |
 | SCREEN-01 | Phase 1 | Pending |
 | UI-01 | Phase 1 | Pending |
@@ -84,4 +84,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-19*
-*Last updated: 2026-02-19 after roadmap creation*
+*Last updated: 2026-02-20 after phase 02-01 completion*

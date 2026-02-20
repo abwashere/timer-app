@@ -12,8 +12,8 @@ This roadmap delivers an iOS countdown timer app with dark minimal UI in 3 phase
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Core Timer & UI** - Working countdown with controls, presets, custom input, and dark aesthetic
-- [ ] **Phase 2: Background Execution** - Timer continues and fires alarm when backgrounded or terminated
+- [x] **Phase 1: Core Timer & UI** - Working countdown with controls, presets, custom input, and dark aesthetic
+- [x] **Phase 2: Background Execution** - Timer continues and fires alarm when backgrounded or terminated
 - [ ] **Phase 3: Audio & Visual Polish** - Sound selection, progress ring, and smooth animations
 
 ## Phase Details
@@ -34,9 +34,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans in 2 waves
 
 Plans:
-- [ ] 01-01-PLAN.md — Project setup and core timer logic with date-based countdown
-- [ ] 01-02-PLAN.md — Timer display and control UI with screen wake lock
-- [ ] 01-03-PLAN.md — Time input UI with presets and custom picker
+- [x] 01-01-PLAN.md — Project setup and core timer logic with date-based countdown
+- [x] 01-02-PLAN.md — Timer display and control UI with screen wake lock
+- [x] 01-03-PLAN.md — Time input UI with presets and custom picker
 
 ### Phase 2: Background Execution
 **Goal**: Timer completes and fires alarm notification even when app is backgrounded or force-quit
@@ -51,7 +51,7 @@ Plans:
 **Plans**: 1 plan in 1 wave
 
 Plans:
-- [ ] 02-01-PLAN.md — NotificationService, TimerManager integration, and scenePhase handling
+- [x] 02-01-PLAN.md — NotificationService, TimerManager integration, and scenePhase handling
 
 ### Phase 3: Audio & Visual Polish
 **Goal**: Users can customize alarm sound and see polished visual feedback during countdown
@@ -75,6 +75,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Core Timer & UI | 0/3 | Ready to execute | - |
-| 2. Background Execution | 0/1 | Ready to execute | - |
+| 1. Core Timer & UI | 3/3 | Complete | 2026-02-20 |
+| 2. Background Execution | 1/1 | Complete | 2026-02-20 |
 | 3. Audio & Visual Polish | 0/TBD | Not started | - |

@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-19)
 
 **Core value:** The timer must count down reliably and fire its alarm when complete, even if the app is in the background.
-**Current focus:** Phase 1: Core Timer & UI
+**Current focus:** Phase 2: Background Execution
 
 ## Current Position
 
-Phase: 1 of 3 (Core Timer & UI)
-Plan: 3 of 3 in current phase
-Status: Verifying
-Last activity: 2026-02-20 — Completed 01-03-PLAN.md (time input UI)
+Phase: 2 of 3 (Background Execution)
+Plan: 1 of 1 in current phase
+Status: Complete
+Last activity: 2026-02-20 — Completed 02-01-PLAN.md (background execution and notifications)
 
-Progress: [██████████] 33%
+Progress: [████████████████████] 67%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 4.5 min
-- Total execution time: 0.15 hours
+- Total plans completed: 4
+- Average duration: 4.3 min
+- Total execution time: 0.29 hours
 
 **By Phase:**
 
@@ -29,6 +29,8 @@ Progress: [██████████] 33%
 |-------|-------|-------|----------|
 | Phase 01 P01 | 2 tasks | 5 files | 4 min |
 | Phase 01 P02 | 3 tasks | 4 files | 5 min |
+| Phase 01 P03 | 3 tasks | 3 files | 5 min |
+| Phase 02 P01 | 3 tasks | 4 files | 4 min |
 
 ## Accumulated Context
 
@@ -42,6 +44,9 @@ Recent decisions affecting current work:
 - Dark mode default (user preference for minimal dark aesthetic)
 - [Phase 01-01]: Use date-based time calculation with endDate.timeIntervalSinceNow for drift-free countdown
 - [Phase 01-01]: Timer.publish() at 0.1 second intervals for smooth UI updates
+- [Phase 02-01]: Fire-and-forget permission request (timer starts regardless of permission)
+- [Phase 02-01]: Cancel notifications on pause/stop to prevent phantom alarms
+- [Phase 02-01]: Date-based timer logic provides automatic foreground resume without manual state restoration
 
 ### Pending Todos
 
@@ -54,5 +59,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-20
-Stopped at: Completed 01-02-PLAN.md, ready for 01-03 (Time Input UI)
+Stopped at: Completed 02-01-PLAN.md (background execution and notifications)
 Resume file: None
