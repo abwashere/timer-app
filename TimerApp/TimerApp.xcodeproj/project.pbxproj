@@ -13,6 +13,7 @@
 		162FA3990277451DBB07C3EA /* TimerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 090353473B394954B4EFED0B /* TimerManager.swift */; };
 		AA11BB22CC33DD44EE55FF66 /* TimerDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF66EE55DD44CC33BB22AA11 /* TimerDisplayView.swift */; };
 		BB22CC33DD44EE55FF66AA77 /* ControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA77FF66EE55DD44CC33BB22 /* ControlsView.swift */; };
+		EC324714295D4687594FD909 /* TimeInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D7D1EFAB1075869045B63C /* TimeInputView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -23,6 +24,7 @@
 		090353473B394954B4EFED0B /* TimerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerManager.swift; sourceTree = "<group>"; };
 		FF66EE55DD44CC33BB22AA11 /* TimerDisplayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerDisplayView.swift; sourceTree = "<group>"; };
 		AA77FF66EE55DD44CC33BB22 /* ControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlsView.swift; sourceTree = "<group>"; };
+		F3D7D1EFAB1075869045B63C /* TimeInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeInputView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -85,6 +87,7 @@
 			children = (
 				FF66EE55DD44CC33BB22AA11 /* TimerDisplayView.swift */,
 				AA77FF66EE55DD44CC33BB22 /* ControlsView.swift */,
+				F3D7D1EFAB1075869045B63C /* TimeInputView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -163,6 +166,7 @@
 				162FA3990277451DBB07C3EA /* TimerManager.swift in Sources */,
 				AA11BB22CC33DD44EE55FF66 /* TimerDisplayView.swift in Sources */,
 				BB22CC33DD44EE55FF66AA77 /* ControlsView.swift in Sources */,
+				EC324714295D4687594FD909 /* TimeInputView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

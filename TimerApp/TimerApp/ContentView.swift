@@ -2,19 +2,45 @@ import SwiftUI
 
 struct ContentView: View {
     @StateObject private var timerManager = TimerManager()
+    @State private var selectedDuration: TimeInterval = 60  // Default to 1 minute
+    @State private var isPickerExpanded: Bool = false
 
     var body: some View {
         VStack {
             Spacer()
 
-            // Large countdown display
-            TimerDisplayView(timerManager: timerManager)
+            if timerManager.state == .idle {
+                // Show time input when idle
+                TimeInputView(
+                    duration: $selectedDuration,
+                    isPickerExpanded: $isPickerExpanded
+                )
 
-            Spacer()
+                Spacer()
 
-            // Control buttons
-            ControlsView(timerManager: timerManager)
+                // START button
+                Button(action: {
+                    timerManager.start(duration: selectedDuration)
+                    isPickerExpanded = false  // Collapse picker when starting
+                }) {
+                    Label("START", systemImage: "play.fill")
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 54)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.green)
+                .padding(.horizontal, 24)
                 .padding(.bottom, 40)
+
+            } else {
+                // Show countdown display and controls when running/paused
+                TimerDisplayView(timerManager: timerManager)
+
+                Spacer()
+
+                ControlsView(timerManager: timerManager)
+                    .padding(.bottom, 40)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.black)

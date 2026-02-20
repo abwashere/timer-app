@@ -7,18 +7,8 @@ struct ControlsView: View {
         VStack(spacing: 16) {
             switch timerManager.state {
             case .idle:
-                // START button (will be enabled once TimeInputView is added in Plan 03)
-                Button(action: {
-                    // For now, start with a placeholder 60 second duration
-                    // This will be replaced with user input in Plan 03
-                    timerManager.start(duration: 60)
-                }) {
-                    Label("START", systemImage: "play.fill")
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 54)
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(.green)
+                // Idle state now handled in ContentView with TimeInputView
+                EmptyView()
 
             case .running:
                 // PAUSE and STOP buttons
