@@ -4,6 +4,15 @@ struct TimeInputView: View {
     @Binding var duration: TimeInterval
     @Binding var isPickerExpanded: Bool
 
+    // Computed properties for hours and minutes from duration
+    private var selectedHours: Int {
+        Int(duration) / 3600
+    }
+
+    private var selectedMinutes: Int {
+        (Int(duration) % 3600) / 60
+    }
+
     // Preset durations in seconds
     private let presets: [(label: String, duration: TimeInterval)] = [
         ("1m", 60),
@@ -60,34 +69,44 @@ struct TimeInputView: View {
                 }
 
                 if isPickerExpanded {
-                    VStack(spacing: 8) {
-                        // Labels for picker columns
-                        HStack(spacing: 60) {
-                            Text("hours")
-                                .font(.system(size: 14, weight: .medium))
-                                .foregroundColor(.gray)
-                            Text("min")
-                                .font(.system(size: 14, weight: .medium))
-                                .foregroundColor(.gray)
+                    HStack(spacing: 0) {
+                        // Hours picker
+                        Picker("Hours", selection: Binding(
+                            get: { selectedHours },
+                            set: { newHours in
+                                duration = TimeInterval(newHours * 3600 + selectedMinutes * 60)
+                            }
+                        )) {
+                            ForEach(0..<24, id: \.self) { hour in
+                                Text("\(hour)").tag(hour)
+                            }
                         }
+                        .pickerStyle(.wheel)
+                        .frame(width: 80)
 
-                        // Use DatePicker in countdown timer mode
-                        DatePicker(
-                            "Duration",
-                            selection: Binding(
-                                get: {
-                                    Date(timeIntervalSinceReferenceDate: duration)
-                                },
-                                set: { newDate in
-                                    duration = newDate.timeIntervalSinceReferenceDate
-                                }
-                            ),
-                            displayedComponents: [.hourAndMinute]
-                        )
-                        .datePickerStyle(.wheel)
-                        .labelsHidden()
-                        .colorScheme(.dark)
+                        Text("h")
+                            .font(.system(size: 18, weight: .medium))
+                            .foregroundColor(.gray)
+
+                        // Minutes picker
+                        Picker("Minutes", selection: Binding(
+                            get: { selectedMinutes },
+                            set: { newMinutes in
+                                duration = TimeInterval(selectedHours * 3600 + newMinutes * 60)
+                            }
+                        )) {
+                            ForEach(0..<60, id: \.self) { minute in
+                                Text("\(minute)").tag(minute)
+                            }
+                        }
+                        .pickerStyle(.wheel)
+                        .frame(width: 80)
+
+                        Text("min")
+                            .font(.system(size: 18, weight: .medium))
+                            .foregroundColor(.gray)
                     }
+                    .frame(height: 150)
                     .padding(.horizontal, 24)
                 }
             }
