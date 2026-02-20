@@ -35,7 +35,7 @@ struct ControlsView: View {
                 }
 
             case .paused:
-                // RESUME and STOP buttons
+                // RESUME and RESTART buttons
                 HStack(spacing: 16) {
                     Button(action: {
                         timerManager.resume()
@@ -48,14 +48,38 @@ struct ControlsView: View {
                     .tint(.green)
 
                     Button(action: {
-                        timerManager.stop()
+                        timerManager.restart()
                     }) {
-                        Label("STOP", systemImage: "stop.fill")
+                        Label("RESTART", systemImage: "arrow.counterclockwise")
                             .frame(maxWidth: .infinity)
                             .frame(height: 54)
                     }
                     .buttonStyle(.bordered)
-                    .tint(.red)
+                    .tint(.orange)
+                }
+
+            case .completed:
+                // RESTART and QUIT buttons
+                HStack(spacing: 16) {
+                    Button(action: {
+                        timerManager.restart()
+                    }) {
+                        Label("RESTART", systemImage: "arrow.counterclockwise")
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 54)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.green)
+
+                    Button(action: {
+                        timerManager.quit()
+                    }) {
+                        Label("QUIT", systemImage: "xmark")
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 54)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(.gray)
                 }
             }
         }
