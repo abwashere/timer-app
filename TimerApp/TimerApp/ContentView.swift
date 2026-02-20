@@ -16,6 +16,7 @@ struct ContentView: View {
                     duration: $selectedDuration,
                     isPickerExpanded: $isPickerExpanded
                 )
+                .transition(.opacity.combined(with: .scale(scale: 0.95)))
 
                 Spacer()
 
@@ -36,6 +37,7 @@ struct ContentView: View {
             } else {
                 // Show countdown display and controls when running/paused
                 TimerDisplayView(timerManager: timerManager)
+                    .transition(.opacity.combined(with: .scale(scale: 0.95)))
 
                 Spacer()
 
@@ -43,6 +45,7 @@ struct ContentView: View {
                     .padding(.bottom, 40)
             }
         }
+        .animation(.spring(response: 0.4, dampingFraction: 0.8), value: timerManager.state)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.black)
         .preferredColorScheme(.dark)
