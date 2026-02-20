@@ -48,10 +48,10 @@ Plans:
   3. User receives notification with alarm sound when timer completes, even if app is terminated
   4. User can grant/deny notification permissions with graceful degradation when denied
   5. Notification is cancelled if user stops timer before completion
-**Plans**: TBD
+**Plans**: 1 plan in 1 wave
 
 Plans:
-- [ ] TBD (determined during plan-phase)
+- [ ] 02-01-PLAN.md — NotificationService, TimerManager integration, and scenePhase handling
 
 ### Phase 3: Audio & Visual Polish
 **Goal**: Users can customize alarm sound and see polished visual feedback during countdown
@@ -76,5 +76,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Core Timer & UI | 0/3 | Ready to execute | - |
-| 2. Background Execution | 0/TBD | Not started | - |
+| 2. Background Execution | 0/1 | Ready to execute | - |
 | 3. Audio & Visual Polish | 0/TBD | Not started | - |
