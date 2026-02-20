@@ -3,11 +3,19 @@ import SwiftUI
 struct TimerDisplayView: View {
     @ObservedObject var timerManager: TimerManager
 
+    // Dynamic color based on remaining time
+    private var timeColor: Color {
+        ProgressRingView.color(forRemainingTime: timerManager.remainingTime)
+    }
+
     var body: some View {
         ZStack {
             // Progress ring behind the time display
-            ProgressRingView(progress: timerManager.progress)
-                .frame(width: 280, height: 280)
+            ProgressRingView(
+                progress: timerManager.progress,
+                progressColor: timeColor
+            )
+            .frame(width: 280, height: 280)
 
             // Time display centered
             VStack(spacing: 8) {
@@ -19,7 +27,8 @@ struct TimerDisplayView: View {
                 Text(formattedTime)
                     .font(.system(size: 72, weight: .light))
                     .monospacedDigit()
-                    .foregroundColor(.white)
+                    .foregroundColor(timeColor)
+                    .animation(.easeInOut(duration: 0.4), value: timeColor)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

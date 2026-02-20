@@ -6,6 +6,21 @@ struct ContentView: View {
     @State private var isPickerExpanded: Bool = false
     @State private var showingSoundPicker = false
 
+    // Dynamic color based on duration
+    private var durationColor: Color {
+        let minutes = selectedDuration / 60
+        switch minutes {
+        case 0..<2:
+            return .green
+        case 2..<6:
+            return .yellow
+        case 6..<11:
+            return .orange
+        default:
+            return .red
+        }
+    }
+
     var body: some View {
         VStack {
             Spacer()
@@ -30,7 +45,8 @@ struct ContentView: View {
                         .frame(height: 54)
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(.green)
+                .tint(durationColor)
+                .animation(.easeInOut(duration: 0.4), value: durationColor)
                 .padding(.horizontal, 24)
                 .padding(.bottom, 40)
 

@@ -21,6 +21,22 @@ struct ProgressRingView: View {
                 )
                 .rotationEffect(.degrees(-90))  // Start at 12 o'clock
                 .animation(.linear(duration: 0.1), value: progress)
+                .animation(.easeInOut(duration: 0.4), value: progressColor)
+        }
+    }
+
+    // Helper to get color based on remaining time
+    static func color(forRemainingTime remainingTime: TimeInterval) -> Color {
+        let minutes = remainingTime / 60
+        switch minutes {
+        case 0..<2:
+            return .green
+        case 2..<6:
+            return .yellow
+        case 6..<11:
+            return .orange
+        default:
+            return .red
         }
     }
 }
