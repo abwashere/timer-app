@@ -1,6 +1,7 @@
 import Foundation
 import Combine
 import SwiftUI
+import AudioToolbox
 
 class TimerManager: ObservableObject {
     @Published var state: TimerState = .idle
@@ -73,7 +74,7 @@ class TimerManager: ObservableObject {
             }
     }
 
-    // Stop the timer and reset to idle state
+    // Stop the timer and show restart/quit options
     func stop() {
         // Cancel notification when stopping
         NotificationService.shared.cancelTimerNotification()
@@ -82,9 +83,8 @@ class TimerManager: ObservableObject {
         timer = nil
         endDate = nil
         pausedTime = nil
-        totalDuration = 0
-        state = .idle
-        remainingTime = 0
+        // Keep totalDuration and remainingTime for display
+        state = .completed
     }
 
     // Update the remaining time using date-based calculation
@@ -97,11 +97,49 @@ class TimerManager: ObservableObject {
         // CRITICAL: Use date-based calculation to prevent drift
         remainingTime = max(0, endDate.timeIntervalSinceNow)
 
-        // Handle completion
+        // Handle completion - go to completed state (not idle)
         if remainingTime == 0 {
             timer?.cancel()
             timer = nil
-            state = .idle
+            state = .completed
+
+            // Play alarm sound directly (for foreground)
+            playAlarmSound()
+        }
+    }
+
+    // Restart timer with the same duration
+    func restart() {
+        guard totalDuration > 0 else { return }
+        start(duration: totalDuration)
+    }
+
+    // Quit from completed/stopped state back to idle
+    func quit() {
+        NotificationService.shared.cancelTimerNotification()
+        timer?.cancel()
+        timer = nil
+        endDate = nil
+        pausedTime = nil
+        totalDuration = 0
+        remainingTime = 0
+        state = .idle
+    }
+
+    // Play alarm sound when timer completes (foreground) - plays 3 times
+    private func playAlarmSound() {
+        guard selectedSound != .silent else { return }
+        let soundID = selectedSound.previewSoundID
+
+        // Play sound 3 times with delays
+        AudioServicesPlaySystemSound(soundID)
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            AudioServicesPlaySystemSound(soundID)
+        }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) {
+            AudioServicesPlaySystemSound(soundID)
         }
     }
 }
