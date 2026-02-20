@@ -2,13 +2,15 @@ import SwiftUI
 import UserNotifications
 
 class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
+    static let shared = NotificationDelegate()
+
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
-        // Show notification banner even when app is in foreground
-        completionHandler([.banner, .sound])
+        // Don't show notification when app is in foreground (sound plays directly)
+        completionHandler([])
     }
 }
 
@@ -16,10 +18,9 @@ class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
 struct TimerApp: App {
     @Environment(\.scenePhase) var scenePhase
     @StateObject private var timerManager = TimerManager()
-    private let notificationDelegate = NotificationDelegate()
 
     init() {
-        UNUserNotificationCenter.current().delegate = notificationDelegate
+        UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
     }
 
     var body: some Scene {
