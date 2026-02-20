@@ -17,6 +17,11 @@ class TimerManager: ObservableObject {
         set { selectedSoundRawValue = newValue.rawValue }
     }
 
+    var progress: Double {
+        guard totalDuration > 0 else { return 0 }
+        return remainingTime / totalDuration
+    }
+
     // Start a new timer with the specified duration
     func start(duration: TimeInterval) {
         totalDuration = duration

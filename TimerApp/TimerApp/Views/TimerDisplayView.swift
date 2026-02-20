@@ -4,18 +4,23 @@ struct TimerDisplayView: View {
     @ObservedObject var timerManager: TimerManager
 
     var body: some View {
-        VStack(spacing: 8) {
-            // Optional label for context
-            Text("TIME REMAINING")
-                .font(.system(size: 12, weight: .medium))
-                .foregroundColor(.gray)
-                .tracking(1.5)
+        ZStack {
+            // Progress ring behind the time display
+            ProgressRingView(progress: timerManager.progress)
+                .frame(width: 280, height: 280)
 
-            // Large countdown display
-            Text(formattedTime)
-                .font(.system(size: 72, weight: .light))
-                .monospacedDigit()
-                .foregroundColor(.white)
+            // Time display centered
+            VStack(spacing: 8) {
+                Text("TIME REMAINING")
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundColor(.gray)
+                    .tracking(1.5)
+
+                Text(formattedTime)
+                    .font(.system(size: 72, weight: .light))
+                    .monospacedDigit()
+                    .foregroundColor(.white)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
