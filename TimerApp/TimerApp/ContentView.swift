@@ -4,6 +4,7 @@ struct ContentView: View {
     @StateObject private var timerManager = TimerManager()
     @State private var selectedDuration: TimeInterval = 60  // Default to 1 minute
     @State private var isPickerExpanded: Bool = false
+    @State private var showingSoundPicker = false
 
     var body: some View {
         VStack {
@@ -45,6 +46,21 @@ struct ContentView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.black)
         .preferredColorScheme(.dark)
+        .overlay(alignment: .topTrailing) {
+            if timerManager.state == .idle {
+                Button(action: {
+                    showingSoundPicker = true
+                }) {
+                    Image(systemName: "gear")
+                        .font(.title2)
+                        .foregroundColor(.white)
+                        .padding()
+                }
+            }
+        }
+        .sheet(isPresented: $showingSoundPicker) {
+            SoundPickerView(timerManager: timerManager)
+        }
         .onChange(of: timerManager.state) { newState in
             // Enable screen wake lock when timer is running
             // Disable when idle or paused to allow normal screen timeout
