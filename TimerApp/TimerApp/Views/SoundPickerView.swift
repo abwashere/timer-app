@@ -50,12 +50,12 @@ struct SoundPickerView: View {
                 audioPlayer = try AVAudioPlayer(contentsOf: url)
                 audioPlayer?.play()
             } catch {
-                // Sound file not bundled yet, use system sound as preview
-                AudioServicesPlaySystemSound(1007)
+                // Sound file not bundled, use system sound for preview
+                AudioServicesPlaySystemSound(sound.previewSoundID)
             }
         } else {
-            // Sound file not bundled yet, use system sound as preview
-            AudioServicesPlaySystemSound(1007)
+            // Sound file not bundled, use system sound for preview
+            AudioServicesPlaySystemSound(sound.previewSoundID)
         }
     }
 }
