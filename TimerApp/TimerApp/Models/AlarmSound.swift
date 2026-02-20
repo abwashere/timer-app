@@ -9,6 +9,10 @@ enum AlarmSound: String, CaseIterable, Identifiable {
     case radar = "alarm-radar"
     case signal = "alarm-signal"
     case alert = "alarm-alert"
+    case pulse = "alarm-pulse"
+    case bloom = "alarm-bloom"
+    case fanfare = "alarm-fanfare"
+    case ladder = "alarm-ladder"
     case silent = "silent"
 
     var id: String { rawValue }
@@ -27,6 +31,14 @@ enum AlarmSound: String, CaseIterable, Identifiable {
             return "Signal"
         case .alert:
             return "Alert"
+        case .pulse:
+            return "Pulse"
+        case .bloom:
+            return "Bloom"
+        case .fanfare:
+            return "Fanfare"
+        case .ladder:
+            return "Ladder"
         case .silent:
             return "Silent"
         }
@@ -54,6 +66,14 @@ enum AlarmSound: String, CaseIterable, Identifiable {
             return 1054  // Signal tone
         case .alert:
             return 1005  // Alert sound
+        case .pulse:
+            return 1020  // Anticipate/pulse
+        case .bloom:
+            return 1021  // Bloom sound
+        case .fanfare:
+            return 1029  // Fanfare sound
+        case .ladder:
+            return 1033  // Ladder sound
         case .silent:
             return 0
         }

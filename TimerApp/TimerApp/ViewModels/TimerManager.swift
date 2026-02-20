@@ -11,7 +11,7 @@ class TimerManager: ObservableObject {
     private var endDate: Date?
     private var pausedTime: TimeInterval?
     private var timer: AnyCancellable?
-    private(set) var totalDuration: TimeInterval = 0
+    @Published private(set) var totalDuration: TimeInterval = 0
 
     var selectedSound: AlarmSound {
         get { AlarmSound(rawValue: selectedSoundRawValue) ?? .chime }
@@ -26,6 +26,7 @@ class TimerManager: ObservableObject {
     // Start a new timer with the specified duration
     func start(duration: TimeInterval) {
         totalDuration = duration
+        remainingTime = duration  // Initialize immediately for correct progress display
         endDate = Date().addingTimeInterval(duration)
         state = .running
         pausedTime = nil
@@ -126,20 +127,9 @@ class TimerManager: ObservableObject {
         state = .idle
     }
 
-    // Play alarm sound when timer completes (foreground) - plays 3 times
+    // Play alarm sound when timer completes (foreground)
     private func playAlarmSound() {
         guard selectedSound != .silent else { return }
-        let soundID = selectedSound.previewSoundID
-
-        // Play sound 3 times with delays
-        AudioServicesPlaySystemSound(soundID)
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
-            AudioServicesPlaySystemSound(soundID)
-        }
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) {
-            AudioServicesPlaySystemSound(soundID)
-        }
+        AudioServicesPlaySystemSound(selectedSound.previewSoundID)
     }
 }
