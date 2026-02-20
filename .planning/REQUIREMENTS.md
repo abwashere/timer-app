@@ -23,7 +23,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Audio & Screen
 
-- [ ] **AUDIO-01**: User can choose from 6 alarm sounds (iOS system sounds)
+- [x] **AUDIO-01**: User can choose from 6 alarm sounds (iOS system sounds)
 - [ ] **SCREEN-01**: Screen stays awake during active countdown (does not auto-lock)
 
 ### UI/UX
@@ -71,7 +71,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TIMER-06 | Phase 1 | Pending |
 | BG-01 | Phase 2 | Complete |
 | BG-02 | Phase 2 | Complete |
-| AUDIO-01 | Phase 3 | Pending |
+| AUDIO-01 | Phase 3 | Complete |
 | SCREEN-01 | Phase 1 | Pending |
 | UI-01 | Phase 1 | Pending |
 | UI-02 | Phase 3 | Pending |
