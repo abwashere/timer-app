@@ -17,14 +17,20 @@ class NotificationService {
         }
     }
 
-    func scheduleTimerNotification(fireIn seconds: TimeInterval) {
+    func scheduleTimerNotification(fireIn seconds: TimeInterval, sound: AlarmSound) {
         // Guard against invalid interval (must be > 0)
         guard seconds > 0 else { return }
 
         let content = UNMutableNotificationContent()
         content.title = "Timer Complete"
         content.body = "Your timer has finished"
-        content.sound = .default
+
+        // Set sound based on AlarmSound selection
+        if sound == .silent {
+            content.sound = nil
+        } else {
+            content.sound = sound.notificationSound
+        }
 
         let trigger = UNTimeIntervalNotificationTrigger(
             timeInterval: seconds,
