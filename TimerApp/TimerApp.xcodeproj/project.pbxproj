@@ -16,6 +16,7 @@
 		BB22CC33DD44EE55FF66AA77 /* ControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA77FF66EE55DD44CC33BB22 /* ControlsView.swift */; };
 		EC324714295D4687594FD909 /* TimeInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D7D1EFAB1075869045B63C /* TimeInputView.swift */; };
 		EE55FF66AA77BB88CC99DD00 /* SoundPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00CC99BB88AA77FF66EE55 /* SoundPickerView.swift */; };
+		FF11AA22BB33CC44DD55EE66 /* ProgressRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA22BB33CC44DD55EE66FF11 /* ProgressRingView.swift */; };
 		11AA22BB33CC44DD55EE66FF /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22BB33CC44DD55EE66FF77AA /* NotificationService.swift */; };
 /* End PBXBuildFile section */
 
@@ -30,6 +31,7 @@
 		AA77FF66EE55DD44CC33BB22 /* ControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlsView.swift; sourceTree = "<group>"; };
 		F3D7D1EFAB1075869045B63C /* TimeInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeInputView.swift; sourceTree = "<group>"; };
 		DD00CC99BB88AA77FF66EE55 /* SoundPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPickerView.swift; sourceTree = "<group>"; };
+		AA22BB33CC44DD55EE66FF11 /* ProgressRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressRingView.swift; sourceTree = "<group>"; };
 		22BB33CC44DD55EE66FF77AA /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -97,6 +99,7 @@
 				AA77FF66EE55DD44CC33BB22 /* ControlsView.swift */,
 				F3D7D1EFAB1075869045B63C /* TimeInputView.swift */,
 				DD00CC99BB88AA77FF66EE55 /* SoundPickerView.swift */,
+				AA22BB33CC44DD55EE66FF11 /* ProgressRingView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -186,6 +189,7 @@
 				BB22CC33DD44EE55FF66AA77 /* ControlsView.swift in Sources */,
 				EC324714295D4687594FD909 /* TimeInputView.swift in Sources */,
 				EE55FF66AA77BB88CC99DD00 /* SoundPickerView.swift in Sources */,
+				FF11AA22BB33CC44DD55EE66 /* ProgressRingView.swift in Sources */,
 				11AA22BB33CC44DD55EE66FF /* NotificationService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
