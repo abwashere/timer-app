@@ -4,13 +4,13 @@ struct TimeInputView: View {
     @Binding var duration: TimeInterval
     @Binding var isPickerExpanded: Bool
 
-    // Computed properties for hours and minutes from duration
-    private var selectedHours: Int {
-        Int(duration) / 3600
+    // Computed properties for minutes and seconds from duration
+    private var selectedMinutes: Int {
+        Int(duration) / 60
     }
 
-    private var selectedMinutes: Int {
-        (Int(duration) % 3600) / 60
+    private var selectedSeconds: Int {
+        Int(duration) % 60
     }
 
     // Preset durations in seconds
@@ -70,29 +70,11 @@ struct TimeInputView: View {
 
                 if isPickerExpanded {
                     HStack(spacing: 0) {
-                        // Hours picker
-                        Picker("Hours", selection: Binding(
-                            get: { selectedHours },
-                            set: { newHours in
-                                duration = TimeInterval(newHours * 3600 + selectedMinutes * 60)
-                            }
-                        )) {
-                            ForEach(0..<24, id: \.self) { hour in
-                                Text("\(hour)").tag(hour)
-                            }
-                        }
-                        .pickerStyle(.wheel)
-                        .frame(width: 80)
-
-                        Text("h")
-                            .font(.system(size: 18, weight: .medium))
-                            .foregroundColor(.gray)
-
                         // Minutes picker
                         Picker("Minutes", selection: Binding(
                             get: { selectedMinutes },
                             set: { newMinutes in
-                                duration = TimeInterval(selectedHours * 3600 + newMinutes * 60)
+                                duration = TimeInterval(newMinutes * 60 + selectedSeconds)
                             }
                         )) {
                             ForEach(0..<60, id: \.self) { minute in
@@ -103,6 +85,24 @@ struct TimeInputView: View {
                         .frame(width: 80)
 
                         Text("min")
+                            .font(.system(size: 18, weight: .medium))
+                            .foregroundColor(.gray)
+
+                        // Seconds picker
+                        Picker("Seconds", selection: Binding(
+                            get: { selectedSeconds },
+                            set: { newSeconds in
+                                duration = TimeInterval(selectedMinutes * 60 + newSeconds)
+                            }
+                        )) {
+                            ForEach(0..<60, id: \.self) { second in
+                                Text("\(second)").tag(second)
+                            }
+                        }
+                        .pickerStyle(.wheel)
+                        .frame(width: 80)
+
+                        Text("sec")
                             .font(.system(size: 18, weight: .medium))
                             .foregroundColor(.gray)
                     }
