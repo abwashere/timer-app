@@ -63,10 +63,11 @@ Plans:
   3. User sees progress ring visualization that shrinks as time decreases
   4. App has smooth animations when starting, pausing, and stopping timer
   5. Transitions between states (idle, running, paused, complete) feel polished
-**Plans**: TBD
+**Plans**: 2 plans in 2 waves
 
 Plans:
-- [ ] TBD (determined during plan-phase)
+- [ ] 03-01-PLAN.md — Alarm sound selection (AlarmSound enum, NotificationService update, SoundPickerView)
+- [ ] 03-02-PLAN.md — Progress ring visualization and state transition animations
 
 ## Progress
 
@@ -77,4 +78,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. Core Timer & UI | 3/3 | Complete | 2026-02-20 |
 | 2. Background Execution | 1/1 | Complete | 2026-02-20 |
-| 3. Audio & Visual Polish | 0/TBD | Not started | - |
+| 3. Audio & Visual Polish | 0/2 | Not started | - |
