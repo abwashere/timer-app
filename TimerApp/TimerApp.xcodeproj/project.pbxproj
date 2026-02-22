@@ -7,32 +7,32 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		2FE1E0AE340043AEB011A266 /* TimerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C729B354C77C4A2B8BFA572A /* TimerApp.swift */; };
-		8CC3329124DB48518BAED401 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4B70CD6AD14163A6EB8AA6 /* ContentView.swift */; };
-		4DE5437C45F647ED877F5DDD /* TimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD2E20CE342543A9B51F8AB5 /* TimerState.swift */; };
-		DD33EE44FF55AA66BB77CC88 /* AlarmSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC88BB77AA66FF55EE44DD33 /* AlarmSound.swift */; };
+		11AA22BB33CC44DD55EE66FF /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22BB33CC44DD55EE66FF77AA /* NotificationService.swift */; };
 		162FA3990277451DBB07C3EA /* TimerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 090353473B394954B4EFED0B /* TimerManager.swift */; };
+		2FE1E0AE340043AEB011A266 /* TimerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C729B354C77C4A2B8BFA572A /* TimerApp.swift */; };
+		4DE5437C45F647ED877F5DDD /* TimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD2E20CE342543A9B51F8AB5 /* TimerState.swift */; };
+		8CC3329124DB48518BAED401 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4B70CD6AD14163A6EB8AA6 /* ContentView.swift */; };
 		AA11BB22CC33DD44EE55FF66 /* TimerDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF66EE55DD44CC33BB22AA11 /* TimerDisplayView.swift */; };
 		BB22CC33DD44EE55FF66AA77 /* ControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA77FF66EE55DD44CC33BB22 /* ControlsView.swift */; };
+		DD33EE44FF55AA66BB77CC88 /* AlarmSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC88BB77AA66FF55EE44DD33 /* AlarmSound.swift */; };
 		EC324714295D4687594FD909 /* TimeInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D7D1EFAB1075869045B63C /* TimeInputView.swift */; };
 		EE55FF66AA77BB88CC99DD00 /* SoundPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00CC99BB88AA77FF66EE55 /* SoundPickerView.swift */; };
 		FF11AA22BB33CC44DD55EE66 /* ProgressRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA22BB33CC44DD55EE66FF11 /* ProgressRingView.swift */; };
-		11AA22BB33CC44DD55EE66FF /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22BB33CC44DD55EE66FF77AA /* NotificationService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		EE7CFD2DF6C64927863D60DC /* TimerApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TimerApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		C729B354C77C4A2B8BFA572A /* TimerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerApp.swift; sourceTree = "<group>"; };
-		4C4B70CD6AD14163A6EB8AA6 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		CD2E20CE342543A9B51F8AB5 /* TimerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerState.swift; sourceTree = "<group>"; };
-		CC88BB77AA66FF55EE44DD33 /* AlarmSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmSound.swift; sourceTree = "<group>"; };
 		090353473B394954B4EFED0B /* TimerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerManager.swift; sourceTree = "<group>"; };
-		FF66EE55DD44CC33BB22AA11 /* TimerDisplayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerDisplayView.swift; sourceTree = "<group>"; };
-		AA77FF66EE55DD44CC33BB22 /* ControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlsView.swift; sourceTree = "<group>"; };
-		F3D7D1EFAB1075869045B63C /* TimeInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeInputView.swift; sourceTree = "<group>"; };
-		DD00CC99BB88AA77FF66EE55 /* SoundPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPickerView.swift; sourceTree = "<group>"; };
-		AA22BB33CC44DD55EE66FF11 /* ProgressRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressRingView.swift; sourceTree = "<group>"; };
 		22BB33CC44DD55EE66FF77AA /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		4C4B70CD6AD14163A6EB8AA6 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		AA22BB33CC44DD55EE66FF11 /* ProgressRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressRingView.swift; sourceTree = "<group>"; };
+		AA77FF66EE55DD44CC33BB22 /* ControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlsView.swift; sourceTree = "<group>"; };
+		C729B354C77C4A2B8BFA572A /* TimerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerApp.swift; sourceTree = "<group>"; };
+		CC88BB77AA66FF55EE44DD33 /* AlarmSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmSound.swift; sourceTree = "<group>"; };
+		CD2E20CE342543A9B51F8AB5 /* TimerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerState.swift; sourceTree = "<group>"; };
+		DD00CC99BB88AA77FF66EE55 /* SoundPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPickerView.swift; sourceTree = "<group>"; };
+		EE7CFD2DF6C64927863D60DC /* TimerApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TimerApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F3D7D1EFAB1075869045B63C /* TimeInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeInputView.swift; sourceTree = "<group>"; };
+		FF66EE55DD44CC33BB22AA11 /* TimerDisplayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerDisplayView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -46,20 +46,41 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		BFB372FC2D6E46C3B0887BC0 = {
+		33CC44DD55EE66FF77AA88BB /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				AC84B6BB7DAC45C0AFB65A67 /* TimerApp */,
-				E99F1FB89046427394BECF75 /* Products */,
+				22BB33CC44DD55EE66FF77AA /* NotificationService.swift */,
 			);
+			path = Services;
 			sourceTree = "<group>";
 		};
-		E99F1FB89046427394BECF75 /* Products */ = {
+		78E9CE54436A436A9537373A /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
-				EE7CFD2DF6C64927863D60DC /* TimerApp.app */,
+				090353473B394954B4EFED0B /* TimerManager.swift */,
 			);
-			name = Products;
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		988AF860C8C846F699BB2C25 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				CD2E20CE342543A9B51F8AB5 /* TimerState.swift */,
+				CC88BB77AA66FF55EE44DD33 /* AlarmSound.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A7943A0DFC664ED6BE07AEF5 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				FF66EE55DD44CC33BB22AA11 /* TimerDisplayView.swift */,
+				AA77FF66EE55DD44CC33BB22 /* ControlsView.swift */,
+				F3D7D1EFAB1075869045B63C /* TimeInputView.swift */,
+				DD00CC99BB88AA77FF66EE55 /* SoundPickerView.swift */,
+				AA22BB33CC44DD55EE66FF11 /* ProgressRingView.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 		AC84B6BB7DAC45C0AFB65A67 /* TimerApp */ = {
@@ -75,41 +96,20 @@
 			path = TimerApp;
 			sourceTree = "<group>";
 		};
-		988AF860C8C846F699BB2C25 /* Models */ = {
+		BFB372FC2D6E46C3B0887BC0 = {
 			isa = PBXGroup;
 			children = (
-				CD2E20CE342543A9B51F8AB5 /* TimerState.swift */,
-				CC88BB77AA66FF55EE44DD33 /* AlarmSound.swift */,
+				AC84B6BB7DAC45C0AFB65A67 /* TimerApp */,
+				E99F1FB89046427394BECF75 /* Products */,
 			);
-			path = Models;
 			sourceTree = "<group>";
 		};
-		78E9CE54436A436A9537373A /* ViewModels */ = {
+		E99F1FB89046427394BECF75 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				090353473B394954B4EFED0B /* TimerManager.swift */,
+				EE7CFD2DF6C64927863D60DC /* TimerApp.app */,
 			);
-			path = ViewModels;
-			sourceTree = "<group>";
-		};
-		A7943A0DFC664ED6BE07AEF5 /* Views */ = {
-			isa = PBXGroup;
-			children = (
-				FF66EE55DD44CC33BB22AA11 /* TimerDisplayView.swift */,
-				AA77FF66EE55DD44CC33BB22 /* ControlsView.swift */,
-				F3D7D1EFAB1075869045B63C /* TimeInputView.swift */,
-				DD00CC99BB88AA77FF66EE55 /* SoundPickerView.swift */,
-				AA22BB33CC44DD55EE66FF11 /* ProgressRingView.swift */,
-			);
-			path = Views;
-			sourceTree = "<group>";
-		};
-		33CC44DD55EE66FF77AA88BB /* Services */ = {
-			isa = PBXGroup;
-			children = (
-				22BB33CC44DD55EE66FF77AA /* NotificationService.swift */,
-			);
-			path = Services;
+			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -197,6 +197,64 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
+		0CDE655D97CE4750AA3EE144 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = 4997KRA49D;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.OdrayTimerApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		6C8FDF25AD164A2B818675A1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = 4997KRA49D;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.OdrayTimerApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		97FE65D7ED744566BB9898C5 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -313,62 +371,6 @@
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		6C8FDF25AD164A2B818675A1 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "";
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.TimerApp;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		0CDE655D97CE4750AA3EE144 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "";
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.TimerApp;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};

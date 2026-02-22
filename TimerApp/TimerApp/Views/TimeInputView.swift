@@ -38,96 +38,28 @@ struct TimeInputView: View {
         ("15m", 900)
     ]
 
+    // Formatted time string
+    private var formattedTime: String {
+        String(format: "%02d:%02d", selectedMinutes, selectedSeconds)
+    }
+
     var body: some View {
         VStack(spacing: 40) {
-            // Main time picker - always visible
-            VStack(spacing: 4) {
+            // Large time display at top
+            VStack(spacing: 8) {
                 Text("DURATION")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(.gray)
                     .tracking(1.5)
 
-                VStack(spacing: 4) {
-                    ZStack {
-                        // Pickers with dimmed colors
-                        HStack(spacing: 0) {
-                            // Minutes picker
-                            Picker("Minutes", selection: Binding(
-                                get: { selectedMinutes },
-                                set: { newMinutes in
-                                    withAnimation(.easeInOut(duration: 0.3)) {
-                                        duration = TimeInterval(newMinutes * 60 + selectedSeconds)
-                                    }
-                                }
-                            )) {
-                                ForEach(0..<60, id: \.self) { minute in
-                                    Text(String(format: "%02d", minute))
-                                        .font(.system(size: 48, weight: .light))
-                                        .foregroundColor(durationColor.opacity(0.5))
-                                        .tag(minute)
-                                }
-                            }
-                            .pickerStyle(.wheel)
-                            .frame(width: 100, height: 180)
-
-                            Spacer().frame(width: 20)
-
-                            // Seconds picker
-                            Picker("Seconds", selection: Binding(
-                                get: { selectedSeconds },
-                                set: { newSeconds in
-                                    withAnimation(.easeInOut(duration: 0.3)) {
-                                        duration = TimeInterval(selectedMinutes * 60 + newSeconds)
-                                    }
-                                }
-                            )) {
-                                ForEach(0..<60, id: \.self) { second in
-                                    Text(String(format: "%02d", second))
-                                        .font(.system(size: 48, weight: .light))
-                                        .foregroundColor(durationColor.opacity(0.5))
-                                        .tag(second)
-                                }
-                            }
-                            .pickerStyle(.wheel)
-                            .frame(width: 100, height: 180)
-                        }
-
-                        // Bright overlay for selected value
-                        HStack(spacing: 0) {
-                            Text(String(format: "%02d", selectedMinutes))
-                                .font(.system(size: 56, weight: .light))
-                                .foregroundColor(durationColor)
-                                .frame(width: 100)
-
-                            Text(":")
-                                .font(.system(size: 56, weight: .light))
-                                .foregroundColor(durationColor)
-
-                            Text(String(format: "%02d", selectedSeconds))
-                                .font(.system(size: 56, weight: .light))
-                                .foregroundColor(durationColor)
-                                .frame(width: 100)
-                        }
-                        .allowsHitTesting(false)
-                    }
-
-                    // Labels below the pickers
-                    HStack(spacing: 0) {
-                        Text("min")
-                            .font(.system(size: 13, weight: .medium))
-                            .foregroundColor(.gray)
-                            .frame(width: 100)
-
-                        Spacer().frame(width: 20)
-
-                        Text("sec")
-                            .font(.system(size: 13, weight: .medium))
-                            .foregroundColor(.gray)
-                            .frame(width: 100)
-                    }
-                }
-                .animation(.easeInOut(duration: 0.4), value: durationColor)
+                Text(formattedTime)
+                    .font(.system(size: 88, weight: .thin))
+                    .monospacedDigit()
+                    .foregroundColor(durationColor)
+                    .contentTransition(.numericText())
+                    .animation(.easeInOut(duration: 0.3), value: duration)
             }
+            .padding(.bottom, 16)
 
             // Preset buttons in 2 rows
             VStack(spacing: 12) {
@@ -143,6 +75,46 @@ struct TimeInputView: View {
                 }
             }
             .padding(.horizontal, 24)
+
+            // Native time picker below presets
+            HStack(spacing: 0) {
+                // Minutes picker
+                Picker("Minutes", selection: Binding(
+                    get: { selectedMinutes },
+                    set: { newMinutes in
+                        withAnimation(.easeInOut(duration: 0.3)) {
+                            duration = TimeInterval(newMinutes * 60 + selectedSeconds)
+                        }
+                    }
+                )) {
+                    ForEach(0..<60, id: \.self) { minute in
+                        Text("\(minute) min")
+                            .foregroundColor(durationColor)
+                            .tag(minute)
+                    }
+                }
+                .pickerStyle(.wheel)
+                .frame(width: 150, height: 150)
+
+                // Seconds picker
+                Picker("Seconds", selection: Binding(
+                    get: { selectedSeconds },
+                    set: { newSeconds in
+                        withAnimation(.easeInOut(duration: 0.3)) {
+                            duration = TimeInterval(selectedMinutes * 60 + newSeconds)
+                        }
+                    }
+                )) {
+                    ForEach(0..<60, id: \.self) { second in
+                        Text("\(second) sec")
+                            .foregroundColor(durationColor)
+                            .tag(second)
+                    }
+                }
+                .pickerStyle(.wheel)
+                .frame(width: 150, height: 150)
+            }
+            .tint(durationColor)
         }
     }
 
