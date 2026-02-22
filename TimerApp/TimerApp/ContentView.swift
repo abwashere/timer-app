@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @StateObject private var timerManager = TimerManager()
+    @EnvironmentObject var timerManager: TimerManager
     @State private var selectedDuration: TimeInterval = 60  // Default to 1 minute
     @State private var isPickerExpanded: Bool = false
     @State private var showingSoundPicker = false
@@ -90,4 +90,5 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+        .environmentObject(TimerManager())
 }
