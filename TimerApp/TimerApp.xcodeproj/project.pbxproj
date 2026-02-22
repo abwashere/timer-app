@@ -15,6 +15,7 @@
 		AA11BB22CC33DD44EE55FF66 /* TimerDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF66EE55DD44CC33BB22AA11 /* TimerDisplayView.swift */; };
 		BB22CC33DD44EE55FF66AA77 /* ControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA77FF66EE55DD44CC33BB22 /* ControlsView.swift */; };
 		DD33EE44FF55AA66BB77CC88 /* AlarmSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC88BB77AA66FF55EE44DD33 /* AlarmSound.swift */; };
+		E13ADA622F4B16B500A8CD92 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E13ADA612F4B16B500A8CD92 /* Assets.xcassets */; };
 		EC324714295D4687594FD909 /* TimeInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D7D1EFAB1075869045B63C /* TimeInputView.swift */; };
 		EE55FF66AA77BB88CC99DD00 /* SoundPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00CC99BB88AA77FF66EE55 /* SoundPickerView.swift */; };
 		FF11AA22BB33CC44DD55EE66 /* ProgressRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA22BB33CC44DD55EE66FF11 /* ProgressRingView.swift */; };
@@ -30,6 +31,7 @@
 		CC88BB77AA66FF55EE44DD33 /* AlarmSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmSound.swift; sourceTree = "<group>"; };
 		CD2E20CE342543A9B51F8AB5 /* TimerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerState.swift; sourceTree = "<group>"; };
 		DD00CC99BB88AA77FF66EE55 /* SoundPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPickerView.swift; sourceTree = "<group>"; };
+		E13ADA612F4B16B500A8CD92 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		EE7CFD2DF6C64927863D60DC /* TimerApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TimerApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F3D7D1EFAB1075869045B63C /* TimeInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeInputView.swift; sourceTree = "<group>"; };
 		FF66EE55DD44CC33BB22AA11 /* TimerDisplayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerDisplayView.swift; sourceTree = "<group>"; };
@@ -92,6 +94,7 @@
 				78E9CE54436A436A9537373A /* ViewModels */,
 				A7943A0DFC664ED6BE07AEF5 /* Views */,
 				33CC44DD55EE66FF77AA88BB /* Services */,
+				E13ADA612F4B16B500A8CD92 /* Assets.xcassets */,
 			);
 			path = TimerApp;
 			sourceTree = "<group>";
@@ -170,6 +173,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E13ADA622F4B16B500A8CD92 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
